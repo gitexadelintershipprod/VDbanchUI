@@ -15,7 +15,7 @@ Retired built-in profiles (`Default-4K-Random-Read`, `Default-70-30-Random-Mix`)
 
 Filesystem profiles always use fixed defaults (hidden in the Profile editor): one test file per target (`files=1`), non-shared FSD (`shared=no`), and multi-thread-safe random I/O (`fileio=(random,shared)`). **Bypass OS cache (direct I/O)** is enabled by default (`fsd.bypassOsCache=yes`); each generated `fsd=` line then gets `openflags=directio` on Windows and `openflags=o_direct` on Linux slaves.
 
-Raw/block profiles use the same pattern on the SD tab: `storage.bypassOsCache=yes` by default, `run.iorate=max` (hidden), and workload threads on WD (not SD). Opening or saving a profile normalizes these values automatically.
+Raw/block profiles use the same pattern on the SD tab: `storage.bypassOsCache=yes` by default and `run.iorate=max` (hidden). SD Threads (`storage.threads` / `sd=,threads=`) is optional and visible in the Profile editor like other SD fields; WD Threads remains on the WD tab. Opening or saving a profile normalizes the fixed defaults automatically.
 
 Use **Explore** in the target picker (Master/Slave Browse dialog or Local Host tab) to navigate into folders and pick existing test paths or files — Refresh alone only lists drive roots and mount points.
 
