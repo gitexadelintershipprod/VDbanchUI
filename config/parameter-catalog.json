@@ -436,7 +436,7 @@
   {
     "Key": "storage.threads",
     "Section": "SD",
-    "Label": "Storage threads",
+    "Label": "Threads",
     "VdbenchName": "threads",
     "Line": "storage",
     "Type": "text",
@@ -444,12 +444,12 @@
     "Options": [],
     "AppliesTo": "raw",
     "Required": false,
-    "Help": "Fixed off; use workload threads on the WD tab instead.",
+    "Help": "Concurrent threads attached to the SD (sd=,threads=).",
     "Example": "8",
     "SortOrder": 110,
-    "EditorHidden": true,
-    "HelpEn": "Threads attached to the SD (sd=,threads=). Prefer workload threads on the WD tab for most tests.\nExample: 8\nRecommendation: leave disabled unless you specifically need SD-level threading.",
-    "HelpKa": "SD-ზე მიბმული ნაკადები (sd=,threads=). უმეტეს ტესტში უპირატესობა მიანიჭე WD ტაბის threads-ს.\nმაგალითი: 8\nრეკომენდაცია: გათიშული დატოვე, თუ სპეციალურად არ გჭირდება SD-დონის threading."
+    "Group": "SD definition (SD)",
+    "HelpEn": "Number of concurrent threads attached to the Storage Definition (sd=,threads=).\nThis is separate from WD Threads (wd=,threads=). Enable only when you need SD-level threading; for most tests WD Threads is enough.\nExample: 8\nRecommendation: leave disabled unless you specifically need SD-level threading. If both SD and WD threads are set, both appear in the generated config.",
+    "HelpKa": "SD-ზე მიბმული პარალელური ნაკადების რაოდენობა (sd=,threads=).\nეს განსხვავდება WD Threads-ისგან (wd=,threads=). ჩართე მხოლოდ თუ გჭირდება SD-დონის threading; უმეტეს ტესტში საკმარისია WD Threads.\nმაგალითი: 8\nრეკომენდაცია: გათიშული დატოვე, თუ სპეციალურად არ გჭირდება SD-დონის threading. თუ ორივე (SD და WD) ჩართულია, ორივე გამოჩნდება გენერირებულ config-ში."
   },
   {
     "Key": "workload.name",

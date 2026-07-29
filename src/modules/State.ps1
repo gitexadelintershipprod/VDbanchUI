@@ -98,7 +98,6 @@ function Apply-RawProfileFixedDefaults {
     if ($null -eq $Profile) {
         return
     }
-    Set-ProfileParamEnabled $Profile "storage.threads" $false
     Set-ProfileParamEnabled $Profile "workload.iorate" $false
     if ([string]::IsNullOrWhiteSpace((Get-ProfileParamValue $Profile "storage.bypassOsCache" ""))) {
         Set-ProfileParamValue $Profile "storage.bypassOsCache" "yes"
@@ -227,7 +226,6 @@ function Sync-CommonProfileParameters {
             Set-ProfileParamEnabled $Profile $mirrorKey $commonEnabled
         }
     }
-    Set-ProfileParamEnabled $Profile "storage.threads" $false
 }
 
 function Sync-EditorProfileParametersToCommon {

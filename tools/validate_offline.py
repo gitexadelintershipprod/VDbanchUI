@@ -407,6 +407,7 @@ RAW_VISIBLE_HELP_KEYS = {
     "storage.compratio",
     "storage.dedupratio",
     "storage.dedupunit",
+    "storage.threads",
     "workload.name",
     "workload.rdpct",
     "workload.seekpct",
@@ -1530,11 +1531,11 @@ $results | ConvertTo-Json | Set-Content -LiteralPath "{results_path}" -Encoding 
         assert parsed.get("BypassEnabled") is True, parsed
         assert parsed.get("LegacyOpenflagsEnabled") is False, parsed
         assert parsed.get("WorkloadIorateEnabled") is False, parsed
-        assert parsed.get("StorageThreadsEnabled") is False, parsed
+        assert parsed.get("StorageThreadsEnabled") is True, parsed
         assert parsed.get("SeekpctValue") == "random", parsed
         print(
             "raw profile fixed-defaults regression check: "
-            "legacy iorate/openflags/threads/seekpct normalize on profile load"
+            "legacy iorate/openflags/seekpct normalize on profile load; storage.threads preserved"
         )
 
 
